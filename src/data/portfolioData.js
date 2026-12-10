@@ -5,7 +5,7 @@ export const profile = {
   intro: 'I am an AI & ML student and developer interested in building useful applications, exploring intelligent systems, and turning ideas into practical digital experiences.',
   email: 'you@example.com',
   github: 'https://github.com/abiarasan345-gif',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/abiarasan-km-751416380/',
   resume: '',
   status: 'Open to opportunities'
 };
