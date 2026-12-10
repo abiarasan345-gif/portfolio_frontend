@@ -1,4 +1,4 @@
-import { education, interests, journey, profile, skills, strengths } from '../data/portfolioData';
+import { certificates, education, interests, journey, profile, skills, strengths } from '../data/portfolioData';
 import Chips from '../components/Chips';
 import Section from '../components/Section';
 
@@ -10,6 +10,7 @@ export default function About() {
           Hello, I’m <br />
           {profile.name}.
         </h1>
+        <p className="mb-3 text-lime">{profile.role}</p>
         <p className="max-w-xl text-lg text-white/70">{profile.intro}</p>
       </div>
       <Section title="My learning journey">
@@ -30,6 +31,17 @@ export default function About() {
             <p className="text-lime">{e.year}</p>
           </div>
         ))}
+      </Section>
+      <Section title="NPTEL certifications">
+        <div className="grid gap-5 md:grid-cols-2">
+          {certificates.map((c) => (
+            <div key={c.title} className="card">
+              <p className="mb-2 text-sm text-lime">{c.provider} · Completed</p>
+              <h3 className="text-xl">{c.title}</h3>
+              <p className="mt-2 text-white/60">{c.description}</p>
+            </div>
+          ))}
+        </div>
       </Section>
       <Section title="Skills">
         <div className="grid gap-5 md:grid-cols-2">
