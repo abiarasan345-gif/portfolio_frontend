@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --color-ink:#0d0f0e; --color-panel:#161a18; --color-lime:#c6ff3d; }
+@layer base {
+  body {
+    background: var(--color-ink);
+    color: #f4f6f2;
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+@layer components {
+  .card {
+    background: var(--color-panel);
+    border: 1px solid #ffffff14;
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  .wrap {
+    max-width: 70rem;
+    margin: auto;
+    padding: 0 1.25rem;
+  }
+  .chip {
+    border: 1px solid #ffffff26;
+    border-radius: 99px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  .field {
+    width: 100%;
+    background: var(--color-panel);
+    border: 1px solid #ffffff30;
+    border-radius: 0.6rem;
+    padding: 0.75rem;
+  }
+}
+.enter {
+  animation: in 0.4s ease both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.5s;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
