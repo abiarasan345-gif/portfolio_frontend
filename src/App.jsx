@@ -5,13 +5,16 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Certificates from './pages/Certificates';
 import NotFound from './pages/NotFound';
 import Button from './components/Button';
+import CertificateBackground from './components/CertificateBackground';
 
 const links = [
   ['/', 'Home'],
   ['/about', 'About'],
   ['/projects', 'Projects'],
+  ['/certificates', 'Certificates'],
   ['/contact', 'Contact']
 ];
 
@@ -30,6 +33,7 @@ export default function App() {
   }, []);
   return (
     <>
+      <CertificateBackground />
       <header className="sticky top-0 z-10 border-b border-white/10 bg-ink/85 backdrop-blur">
         <nav className="wrap flex flex-wrap items-center justify-between py-4">
           <Link to="/" className="font-display text-xl font-extrabold">
@@ -58,16 +62,17 @@ export default function App() {
           </ul>
         </nav>
       </header>
-      <main key={pathname} className="enter min-h-[70vh]">
+      <main key={pathname} className="relative z-10 enter min-h-[70vh]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/certificates" element={<Certificates />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer className="wrap mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8">
+      <footer className="relative z-10 wrap mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
