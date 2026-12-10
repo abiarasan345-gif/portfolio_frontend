@@ -1,8 +1,8 @@
 // Edit everything here. Empty links show as disabled.
 export const profile = {
-  name: 'Your Name',
-  role: 'Developer',
-  intro: 'I am a developer who likes turning ideas into clear, useful web apps.',
+  name: 'ABIARASAN KM',
+  role: 'AI & ML Student | Developer',
+  intro: 'I am an AI & ML student and developer interested in building useful applications, exploring intelligent systems, and turning ideas into practical digital experiences.',
   email: 'you@example.com',
   github: '',
   linkedin: '',
