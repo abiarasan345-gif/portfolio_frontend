@@ -1,13 +1,68 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --color-ink:#0d0f0e; --color-panel:#161a18; --color-lime:#c6ff3d; }
+
+:root {
+  --color-ink: #0d0f0e;
+  --color-panel: #161a18;
+  --color-lime: #c6ff3d;
+}
+
+html {
+  background: #080d18;
+  scroll-behavior: smooth;
+}
+
 @layer base {
   body {
-    background: var(--color-ink);
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #080d18;
     color: #f4f6f2;
     font-family: var(--font-sans);
   }
+
+  /* Soft blue, violet and teal light behind the portfolio content. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 14% 18%, rgba(37, 99, 235, 0.23), transparent 34%),
+      radial-gradient(ellipse at 82% 28%, rgba(124, 58, 237, 0.2), transparent 32%),
+      radial-gradient(ellipse at 58% 88%, rgba(13, 148, 136, 0.16), transparent 36%);
+    filter: blur(24px);
+    animation: ambientDrift 18s ease-in-out infinite alternate;
+  }
+
+  /* Quiet floating code fragments for a developer-inspired atmosphere. */
+  body::after {
+    content: "</>   const   { AI }   =>   01\A 0101   function()   React   CSS   {}\A import   build()   <code />   1010\A git commit   npm run dev   </>";
+    white-space: pre;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: rgba(125, 211, 252, 0.12);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(13px, 1.5vw, 19px);
+    line-height: 5.5rem;
+    letter-spacing: 0.28rem;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+    animation: codeDrift 32s linear infinite;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+
   h1,
   h2,
   h3 {
@@ -15,11 +70,31 @@
     font-weight: 800;
     letter-spacing: -0.02em;
   }
+
   :focus-visible {
     outline: 2px solid var(--color-lime);
     outline-offset: 3px;
   }
 }
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.08);
+  }
+}
+
+@keyframes codeDrift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-22rem);
+  }
+}
+
 @layer components {
   .card {
     background: var(--color-panel);
@@ -27,17 +102,20 @@
     border-radius: 1rem;
     padding: 1.5rem;
   }
+
   .wrap {
     max-width: 70rem;
     margin: auto;
     padding: 0 1.25rem;
   }
+
   .chip {
     border: 1px solid #ffffff26;
     border-radius: 99px;
     padding: 0.2rem 0.75rem;
     font-size: 0.8rem;
   }
+
   .field {
     width: 100%;
     background: var(--color-panel);
@@ -46,28 +124,43 @@
     padding: 0.75rem;
   }
 }
+
 .enter {
   animation: in 0.4s ease both;
 }
+
 @keyframes in {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
 }
+
 .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition: 0.5s;
 }
+
 .reveal.show {
   opacity: 1;
   transform: none;
 }
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .enter {
     animation: none;
   }
+
   .reveal {
     opacity: 1;
     transform: none;
